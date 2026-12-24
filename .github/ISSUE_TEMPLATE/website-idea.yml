@@ -1,0 +1,75 @@
+name: 💡 Website idea or change
+description: Suggest something new, a change, or a problem on the website.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Share any idea, big or small. Rough notes are fine.
+        You can drag photos, screenshots or videos into the boxes below.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea is it?
+      options:
+        - Update text, prices or details
+        - New photos or showreel
+        - New acting credit
+        - New client review
+        - New section or feature
+        - Design or colour change
+        - Something is broken or looks wrong
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: Which part of the site?
+      options:
+        - Top of the page
+        - Numbers strip
+        - Personal training and prices
+        - How it works
+        - Acting
+        - Client reviews
+        - Contact form and details
+        - Whole site
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe the idea
+      description: What should change, and why? Paste new text here exactly as it should appear.
+      placeholder: e.g. "Raise 1:1 sessions to £65 from February" or "Add my new role in ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Photos, screenshots or links (optional)
+      description: Drag files in here, or paste links (Instagram, YouTube, Spotlight, other websites you like).
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How soon is it needed?
+      options:
+        - Whenever (nice to have)
+        - In the next few weeks
+        - Urgent (something is wrong or out of date)
+    validations:
+      required: true
+
+  - type: input
+    id: deadline
+    attributes:
+      label: Date it should be live by (optional)
+      placeholder: e.g. 1 February 2027

@@ -1,0 +1,68 @@
+# Opens a short "monthly website check-in" issue on the first Monday of each
+# month and assigns it to Sahan. GitHub emails him about it, and the issue lands
+# on the project board. He replies in the issue with anything to change.
+#
+# Setup: add a repository variable SAHAN_GITHUB_USERNAME (Settings → Secrets
+# and variables → Actions → Variables) and give that account access to the
+# repository (Triage role is enough). Run it once by hand from the Actions tab
+# to test.
+name: Monthly website check-in
+
+on:
+  schedule:
+    # 08:17 UTC on days 1–7 of the month; the step below skips non-Mondays.
+    - cron: "17 8 1-7 * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ASSIGNEE: ${{ vars.SAHAN_GITHUB_USERNAME }}
+    steps:
+      - name: Only run on the first Monday (unless started by hand)
+        id: day
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "1" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Make sure the labels exist
+        if: steps.day.outputs.run == 'true'
+        run: |
+          gh label create idea --color "FF6A2B" --description "Idea or change for the website" --force
+          gh label create checkin --color "0E8A16" --description "Monthly website check-in" --force
+
+      - name: Open this month's check-in
+        if: steps.day.outputs.run == 'true'
+        run: |
+          MONTH="$(date -u '+%B %Y')"
+          TITLE="Monthly website check-in: $MONTH"
+          if gh issue list --label checkin --state all --limit 200 --json title --jq '.[].title' | grep -Fxq "$TITLE"; then
+            echo "Check-in for $MONTH already exists."; exit 0
+          fi
+          cat > body.md <<'EOF'
+          Hi Sahan 👋 Quick monthly check on the website. Takes 2 minutes.
+
+          Reply below with anything that needs changing, or just write **"All good"**. Tick the boxes as you go.
+
+          - [ ] **Prices and packages:** still correct?
+          - [ ] **Availability badge:** still right (e.g. "January spaces")?
+          - [ ] **New acting work:** any roles, castings or showreel clips to add?
+          - [ ] **New client results or reviews:** any happy clients willing to be quoted?
+          - [ ] **Photos:** any new photos or headshots?
+          - [ ] **Contact details and social links:** all still correct?
+          - [ ] **Ideas:** anything you'd like to add, remove or try on the site?
+
+          For bigger ideas at any time, use **New issue → 💡 Website idea or change**.
+          EOF
+          ARGS=(--title "$TITLE" --label checkin --body-file body.md)
+          if [ -n "$ASSIGNEE" ]; then ARGS+=(--assignee "$ASSIGNEE"); fi
+          gh issue create "${ARGS[@]}"
