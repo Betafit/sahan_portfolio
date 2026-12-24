@@ -230,7 +230,7 @@ export default function Home() {
           <span>{site.footerNote}</span>
           <span className="credit">
             Developed and Maintained by{" "}
-            <a href="https://jeewhiddala.com/" target="_blank" rel="noopener">JeewHiddala</a>
+            <a href="https://jeewhiddala.com/" target="_blank" rel="noopener">JeewHiddala.</a>
           </span>
         </div>
       </footer>
