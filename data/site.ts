@@ -7,6 +7,12 @@
 
 export const site = {
   brand: "Beta & Performance",
+  // Business logo (optional). Put the file in /public/images and set the path,
+  // e.g. "/images/logo.png". Leave both "" to show the brand name as text instead.
+  //   onDark:  version that looks good on a dark background (usually a white/light logo)
+  //   onLight: version for light mode (usually a dark logo). If you only have one
+  //            logo, put the same file in both.
+  logo: { onDark: "", onLight: "" },
   name: "Sahan Hiddalarachchi",
   tagline: "Sahan Hiddalarachchi · Personal trainer · Actor · London",
   url: "https://www.yourdomain.co.uk",

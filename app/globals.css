@@ -124,6 +124,13 @@ p { margin: 0; }
 .mobile-menu { display: none; }
 @media (max-width: 860px) { .mobile-menu { display: block; } .header-toggle { display: none; } }
 .logo { flex-shrink: 0; }
+/* Image logo (used when site.logo is set) */
+.logo-link { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 48px; }
+.logo-img { display: block; height: 44px; width: auto; max-width: 220px; object-fit: contain; }
+.logo-on-light { display: none; }
+[data-theme="light"] .logo-on-dark { display: none; }
+[data-theme="light"] .logo-on-light { display: block; }
+@media (max-width: 480px) { .logo-img { height: 38px; max-width: 150px; } }
 .nav-actions { flex-shrink: 0; }
 .menu-theme { max-width: 1240px; margin: 0 auto; padding: 0 24px 24px; }
 .menu-theme-button {
