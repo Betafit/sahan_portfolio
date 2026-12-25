@@ -3,8 +3,8 @@
 A one-page portfolio site built with **Next.js** (App Router). It has:
 
 - Dark and light mode. It follows the visitor's device setting, and the sun/moon button switches it. The choice is remembered.
-- A contact form that emails enquiries to you, using **Web3Forms**. It works on static hosting such as GitHub Pages.
-- Automatic deployment to GitHub Pages whenever changes are merged into `main`.
+- A contact form that emails enquiries to you, using **Web3Forms**. It works on static hosting such as Netlify.
+- Automatic deployment to **Netlify** whenever changes are merged into `main`, with a preview link for every pull request.
 - An ideas form and a monthly check-in, so Sahan's requests land on a GitHub Projects board (section 7).
 - Smooth animations: the top section rises in, sections fade up as you scroll, numbers count up, and cards lift on hover. All of it switches off for visitors whose device is set to reduce motion.
 - A layout that works on phones, tablets and desktops, with a menu button on smaller screens.
@@ -68,7 +68,7 @@ npm run dev
 
 ### Check the final build before pushing
 
-This builds the site the same way GitHub does, so you can catch errors before they go live:
+This builds the site the same way Netlify does, so you can catch errors before they go live:
 
 ```bash
 npm run build
@@ -109,6 +109,8 @@ git pull
 | What | Where |
 |---|---|
 | Name, prices, credits, reviews, email, phone, social links | `data/site.ts` |
+| Business logo | Put it in `public/images/` (e.g. `logo.png`), then set `logo` in `data/site.ts`. A light version for dark mode and a dark version for light mode looks best; one file works too. Leave empty to show the name as text. |
+| Browser tab icon | Save a square version of the logo as `app/icon.png` (at least 512×512 px). |
 | Photos | Put images in `public/images/` (e.g. `hero.jpg`), then set `src: "/images/hero.jpg"` in `data/site.ts` |
 | Showreel video | `showreelEmbedUrl` in `data/site.ts`. Use a YouTube **embed** link: `https://www.youtube.com/embed/VIDEO_ID` |
 | Brand colour | `--accent` in `app/globals.css` (one value for dark mode, one for light mode) |
@@ -121,7 +123,7 @@ Good photo sizes: hero portrait about 1200×1500 px, headshot about 1000×1250 p
 ## 3. Put the code on GitHub
 
 1. Make a free account at https://github.com.
-2. In your organisation, create a new repository, e.g. `sahan-portfolio`. Make it public, unless the organisation has a paid plan (see step 4).
+2. In your organisation, create a new repository, e.g. `sahan-portfolio`. It can be public or private.
 3. Make sure it's **empty** (no README). Then, in the project folder, run:
 
 ```bash
@@ -133,39 +135,47 @@ git remote add origin https://github.com/YOUR-ORG/sahan-portfolio.git
 git push -u origin main
 ```
 
-The first push opens a browser window to sign in to GitHub, and it triggers the first deploy. (Or use GitHub Desktop if you prefer clicking to typing.)
+The first push opens a browser window to sign in to GitHub. Then connect the repository to Netlify (step 4). (Or use GitHub Desktop if you prefer clicking to typing.)
 
-## 4. Deploy to GitHub Pages (automatic on every merge to main)
+## 4. Deploy to Netlify (automatic on every merge to main)
 
-The project includes `.github/workflows/deploy.yml`. Whenever code lands on `main`, from a direct push or a merged pull request, GitHub builds the site and publishes it. Each run takes about 1 to 2 minutes.
-
-**Which repositories can use Pages:** an organisation on GitHub Free can publish Pages from **public** repositories only. To publish from a **private** repository, the organisation needs a paid plan, such as GitHub Team.
+Netlify builds and publishes the site whenever code lands on `main`, from a direct push or a merged pull request. The build settings are already in `netlify.toml`, so you don't need to type any in.
 
 ### One-time setup
 
-1. Push the code to a repository in your organisation (see step 3).
-2. In the repository, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. If the org has restricted Pages or Actions, an org owner must allow them under **Organisation settings → Pages** and **Organisation settings → Actions**.
-4. Add the contact-form key (see step 5) under **Settings → Secrets and variables → Actions → Variables → New repository variable**. Name: `WEB3FORMS_KEY`.
-5. Open the **Actions** tab and run **Deploy to GitHub Pages** once with **Run workflow**. After that, it runs by itself on every merge to `main`.
+1. Sign up at https://app.netlify.com with your **GitHub** account.
+2. Click **Add new site → Import an existing project → GitHub**.
+3. Allow Netlify to access your organisation. If GitHub asks, choose **Only select repositories** and pick `sahan-portfolio`. If you aren't an organisation owner, an owner may need to approve the request.
+4. Pick the `sahan-portfolio` repository. Netlify reads `netlify.toml`, so the build command (`npm run build`) and publish directory (`out`) fill in by themselves. Check them and leave them as they are.
+5. Under **Environment variables**, click **Add environment variable**. Key: `NEXT_PUBLIC_WEB3FORMS_KEY`. Value: your Web3Forms key (see step 5 of this guide). You can also add it later.
+6. Click **Deploy**. After about 1 to 2 minutes, you get a live link like `random-name-123.netlify.app`.
+7. Rename it: go to **Site configuration → Change site name**, e.g. `sahan-hiddalarachchi`. The link becomes `sahan-hiddalarachchi.netlify.app`.
 
-Your site appears at `https://ORG-NAME.github.io/REPO-NAME/`. The workflow adds the `/REPO-NAME` part to every link and photo for you.
+The repository can be **public or private**: Netlify works with both.
+
+### Previews before going live
+
+When you open a pull request, Netlify builds a **Deploy Preview**: a private test link to the changed site. The link appears in the pull request on GitHub. Check it, then merge to put the change live.
 
 ### Recommended: protect main
 
-To make sure only reviewed code goes live, go to **Settings → Rules → Rulesets** (or **Branches**). Require a pull request before merging into `main`. Then the flow is: make changes on a branch, open a pull request, merge it, and the site updates.
+To make sure only reviewed code goes live, go to **Settings → Rules → Rulesets** (or **Branches**) on GitHub and require a pull request before merging into `main`.
 
-### Other static hosts
+### If a deploy fails
 
-The build is a plain static site (`npm run build` creates the `out/` folder), so Cloudflare Pages, Netlify or Vercel can host it too. Set the build command to `npm run build`, the output folder to `out`, and the environment variable `NEXT_PUBLIC_WEB3FORMS_KEY`.
+In Netlify, open **Deploys**, click the failed deploy and read the log. The most common causes:
+
+- a typo in `data/site.ts`, such as a missing quote or comma; run `npm run build` on your computer to find it
+- the environment variable name is spelled wrong
 
 ## 5. Connect the contact form (Web3Forms)
 
-GitHub Pages can only serve files; it can't run server code to send email. So the form sends enquiries through **Web3Forms** (https://web3forms.com), a form-to-email service with a free plan for low volumes.
+The site is static, so it has no server code to send email. The form sends enquiries through **Web3Forms** (https://web3forms.com), a form-to-email service with a free plan for low volumes.
 
 1. Go to web3forms.com and enter the email address that should **receive** enquiries (Sahan's inbox). You'll receive an **access key** by email.
-2. Add it on GitHub as the Actions variable `WEB3FORMS_KEY` (step 4 above), then re-run the workflow.
-3. Send a test message from the live site and check the inbox, including the spam folder the first time.
+2. In Netlify, go to **Site configuration → Environment variables → Add a variable**. Key: `NEXT_PUBLIC_WEB3FORMS_KEY`, value: the key.
+3. Redeploy so the key is built in: **Deploys → Trigger deploy → Deploy site**.
+4. Send a test message from the live site and check the inbox, including the spam folder the first time.
 
 The key is designed to be public. It can only send to the inbox it was created for, so it's fine for it to be in the website code. To test the form locally, copy `.env.example` to `.env.local`, add the key, and restart `npm run dev`.
 
@@ -174,15 +184,14 @@ The form includes basic spam protection: a hidden field that bots fill in and pe
 ## 6. Use your own domain (e.g. sahanpt.co.uk)
 
 1. Buy a domain from a registrar such as Namecheap, Cloudflare, Porkbun or 123-reg.
-2. In the repo, go to **Settings → Pages → Custom domain**, enter the domain and save.
-3. At the registrar, add the DNS records from GitHub's guide: search "Managing a custom domain for your GitHub Pages site". For a root domain, that means four `A` records pointing to GitHub, plus a `CNAME` for `www` pointing to `ORG-NAME.github.io`.
-4. When the domain check passes, tick **Enforce HTTPS**.
-5. Re-run the workflow. With a custom domain, the `/REPO-NAME` part is dropped automatically.
-6. Update `url` in `data/site.ts` to the new address.
+2. In Netlify, go to **Domain management → Add a domain**, enter it, and follow the steps.
+3. Netlify offers two ways to connect it. Either is fine:
+   - **Netlify DNS (simplest):** at the registrar, change the domain's **nameservers** to the four Netlify shows you. Netlify then sets up every record for you.
+   - **Keep DNS at your registrar:** add the records Netlify shows you there, usually an `A` record for the root domain and a `CNAME` for `www`.
+4. HTTPS is set up automatically once the domain connects. That can take from a few minutes up to a day.
+5. Update `url` in `data/site.ts` to the new address and push the change.
 
-Verifying the domain for your organisation is recommended. It stops anyone else from using it on GitHub: **Organisation settings → Pages → Add a domain**.
-
-For a professional inbox like `hello@sahanpt.co.uk`, use Google Workspace, Microsoft 365 or Zoho Mail.
+For a professional inbox like `hello@sahanpt.co.uk`, use Google Workspace, Microsoft 365 or Zoho Mail. If you use Netlify DNS, add that provider's email records in Netlify's DNS settings.
 
 ## 7. Collect Sahan's ideas on a project board
 
@@ -233,9 +242,9 @@ components/
   RevealObserver.tsx    fades sections in as you scroll
   CountUp.tsx           counts the numbers strip up
   MobileMenu.tsx        menu button and panel on phones and small tablets
-lib/asset.ts            adds the GitHub Pages path to photo links
+lib/asset.ts            adds an optional base path to photo links
+netlify.toml            Netlify build settings and headers
 .github/workflows/
-  deploy.yml            builds and deploys on every merge to main
   monthly-checkin.yml   opens a monthly check-in issue for Sahan
 .github/ISSUE_TEMPLATE/
   website-idea.yml      the "Website idea or change" form

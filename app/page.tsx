@@ -41,10 +41,19 @@ export default function Home() {
 
       <header className="header">
         <nav className="container nav" aria-label="Main">
-          <a href="#top" className="logo display">
-            {site.brand}
-            <span className="accent">.</span>
-          </a>
+          {site.logo.onDark || site.logo.onLight ? (
+            <a href="#top" className="logo-link" aria-label={`${site.brand}, back to top`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(site.logo.onDark || site.logo.onLight)} alt={site.brand} className="logo-img logo-on-dark" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(site.logo.onLight || site.logo.onDark)} alt="" aria-hidden="true" className="logo-img logo-on-light" />
+            </a>
+          ) : (
+            <a href="#top" className="logo display">
+              {site.brand}
+              <span className="accent">.</span>
+            </a>
+          )}
           <div className="nav-links">
             <a href="#training">Training</a>
             <a href="#acting">Acting</a>
