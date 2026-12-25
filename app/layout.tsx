@@ -6,10 +6,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} | Personal Trainer & Actor, London`,
+  title: `${site.brand} | ${site.name}, Personal Trainer & Actor in London`,
   description: site.seoDescription,
   openGraph: {
-    title: `${site.name} | Personal Trainer & Actor`,
+    title: `${site.brand} | ${site.name}, Personal Trainer & Actor`,
     description: site.seoDescription,
     type: "website",
     locale: "en_GB",

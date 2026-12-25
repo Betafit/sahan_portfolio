@@ -42,7 +42,7 @@ export default function Home() {
       <header className="header">
         <nav className="container nav" aria-label="Main">
           <a href="#top" className="logo display">
-            {site.name}
+            {site.brand}
             <span className="accent">.</span>
           </a>
           <div className="nav-links">
@@ -218,7 +218,7 @@ export default function Home() {
               </div>
             </div>
             <div className="contact-form-wrap" data-reveal style={stagger(1)}>
-              <ContactForm interests={contact.interests} siteName={site.name} />
+              <ContactForm interests={contact.interests} siteName={site.brand} />
             </div>
           </div>
         </section>
@@ -226,11 +226,11 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>© {year} {site.name}. Personal training and acting, London.</span>
+          <span>© {year} {site.brand}. Personal training and acting by {site.name}, London.</span>
           <span>{site.footerNote}</span>
           <span className="credit">
             Developed and Maintained by{" "}
-            <a href="https://jeewhiddala.com/" target="_blank" rel="noopener">JeewHiddala.</a>
+            <a href="https://jeewhiddala.com/" target="_blank" rel="noopener">JeewHiddala</a>
           </span>
         </div>
       </footer>
