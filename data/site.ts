@@ -6,8 +6,9 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
+  brand: "Beta & Performance",
   name: "Sahan Hiddalarachchi",
-  tagline: "Personal trainer · Actor · London",
+  tagline: "Sahan Hiddalarachchi · Personal trainer · Actor · London",
   url: "https://www.yourdomain.co.uk",
   seoDescription:
     "London personal trainer and actor. 1:1 training, 12-week transformations, online coaching and role-specific body prep for actors.",
@@ -104,7 +105,7 @@ export const site = {
 
   contact: {
     intro: "Book a free 20-minute consultation, or send a casting enquiry. I reply within one working day.",
-    email: "hello@yourdomain.co.uk",
+    email: "sahanbetafit@gmail.com",
     phone: "07700 900123",
     location: "Shoreditch & Hackney, London · Online UK-wide",
     interests: [
