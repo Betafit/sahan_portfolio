@@ -7,7 +7,6 @@
 
 export const site = {
   brand: "Beta & Performance",
-
   // Business logo (optional). Put the file in /public/images and set the path,
   // e.g. "/images/logo.png". Leave both "" to show the brand name as text instead.
   //   onDark:  version that looks good on a dark background (usually a white/light logo)
